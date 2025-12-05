@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sayah Meal Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React and ReactDOM via CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+    <!-- Babel for JSX in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+
+    <style>
+      body {
+        background: radial-gradient(circle at top, #e0f2fe 0, #f9fafb 45%, #f3f4f6 100%);
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen text-slate-800">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect } = React;
+
+      const FAMILY_SIZE = 3; // 2 adults + 1 toddler
+      const BASE_SERVINGS = 2; // each meal in meals.json is for 2 adults
+      const SERVING_MULTIPLIER = FAMILY_SIZE / BASE_SERVINGS; // 1.5
+
+      function pickRandom(items) {
+        if (!items || items.length === 0) return null;
+        const index = Math.floor(Math.random() * items.length);
+        return items[index];
+      }
+
+      function buildDay(meals) {
+        const breakfasts = meals.filter(m => m.category === "breakfast");
+        const snacks = meals.filter(m => m.category === "snack");
+        const dinners = meals.filter(m => m.category === "dinner");
+        const desserts = meals.filter(m => m.category === "dessert");
+
+        const breakfast = pickRandom(breakfasts);
+        const snack = pickRandom(snacks);
+        const dinner = pickRandom(dinners);
+        const lateSnack = pickRandom(snacks.length > 1 ? snacks : snacks.concat(desserts));
+
+        return { breakfast, snack, dinner, lateSnack };
+      }
+
+      function buildWeek(meals) {
+        const days = [];
+        for (let i = 0; i < 7; i += 1) {
+          days.push(buildDay(meals));
+        }
+        return days;
+      }
+
+      function aggregateIngredients(weekDays) {
+        const map = new Map();
+
+        function addIngredient(name, amount, unit) {
+          if (!name) return;
+          const key = name.toLowerCase().trim();
+
+          const existing = map.get(key) || { name, amount: 0, unit: unit || "" };
+          if (typeof amount === "number") {
+            existing.amount += amount * SERVING_MULTIPLIER;
+          } else {
+            existing.count = (existing.count || 0) + 1;
+          }
+          if (!existing.unit && unit) {
+            existing.unit = unit;
+          }
+          map.set(key, existing);
+        }
+
+        weekDays.forEach(day => {
+          ["breakfast", "snack", "dinner", "lateSnack"].forEach(slot => {
+            const meal = day[slot];
+            if (!meal || !Array.isArray(meal.ingredients)) return;
+            meal.ingredients.forEach(ing => addIngredient(ing.name, ing.amount, ing.unit));
+          });
+        });
+
+        return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      function formatAmount(item) {
+        if (item.amount && item.unit) {
+          const rounded = Math.round(item.amount * 10) / 10;
+          return `${rounded} ${item.unit}`;
+        }
+        if (item.amount && !item.unit) {
+          const rounded = Math.round(item.amount * 10) / 10;
+          return `${rounded}`;
+        }
+        if (item.count) {
+          return `${item.count} x`;
+        }
+        return "";
+      }
+
+      function DayCard({ title, day }) {
+        function renderMeal(slotName, meal) {
+          if (!meal) {
+            return (
+              <div className="p-3 rounded-xl bg-slate-100 border border-dashed border-slate-300 text-sm text-slate-500">
+                No meal found for this slot
+              </div>
+            );
+          }
+          return (
+            <div className="p-4 rounded-2xl bg-white shadow-sm border border-slate-100 flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wide text-sky-600">
+                    {slotName}
+                  </h3>
+                  <p className="text-lg font-semibold text-slate-800">{meal.name}</p>
+                </div>
+                <span className="px-3 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-700">
+                  {meal.category}
+                </span>
+              </div>
+              <div className="mt-2">
+                <p className="text-xs font-medium text-slate-500 mb-1">
+                  Ingredients for {FAMILY_SIZE} people
+                </p>
+                <ul className="text-sm text-slate-700 list-disc list-inside space-y-1">
+                  {meal.ingredients &&
+                    meal.ingredients.map((ing, index) => (
+                      <li key={index}>
+                        <span className="font-medium capitalize">{ing.name}</span>
+                        {ing.amount !== null && ing.amount !== undefined && ing.unit ? (
+                          <span className="text-slate-500">
+                            {" "}
+                            {Math.round(ing.amount * SERVING_MULTIPLIER * 10) / 10} {ing.unit}
+                          </span>
+                        ) : null}
+                      </li>
+                    ))}
+                </ul>
+              </div>
+              {meal.notes && meal.notes.trim() ? (
+                <p className="mt-2 text-xs text-slate-500 italic">{meal.notes}</p>
+              ) : null}
+            </div>
+          );
+        }
+
+        return (
+          <section className="bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-lg border border-slate-100">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h2 className="text-xl font-bold text-slate-900">{title}</h2>
+                <p className="text-sm text-slate-500">
+                  One full day with breakfast, snack, dinner, and late snack
+                </p>
+              </div>
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              {renderMeal("Breakfast", day.breakfast)}
+              {renderMeal("Snack", day.snack)}
+              {renderMeal("Dinner", day.dinner)}
+              {renderMeal("Late snack", day.lateSnack)}
+            </div>
+          </section>
+        );
+      }
+
+      function App() {
+        const [meals, setMeals] = useState([]);
+        const [today, setToday] = useState(null);
+        const [weekPlan, setWeekPlan] = useState([]);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState("");
+
+        useEffect(() => {
+          async function loadMeals() {
+            try {
+              const res = await fetch("./meals.json");
+              if (!res.ok) {
+                throw new Error("Could not load meals.json");
+              }
+              const data = await res.json();
+              setMeals(data.meals || []);
+              const initialDay = buildDay(data.meals || []);
+              setToday(initialDay);
+              const week = buildWeek(data.meals || []);
+              setWeekPlan(week);
+            } catch (err) {
+              console.error(err);
+              setError("Failed to load meals.json. Check that the file is next to index.html.");
+            } finally {
+              setLoading(false);
+            }
+          }
+          loadMeals();
+        }, []);
+
+        function handleRandomToday() {
+          if (!meals.length) return;
+          setToday(buildDay(meals));
+        }
+
+        function handleNewWeek() {
+          if (!meals.length) return;
+          setWeekPlan(buildWeek(meals));
+        }
+
+        function handleGeneratePdf() {
+          if (!meals.length || !weekPlan.length) return;
+
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF();
+
+          let y = 15;
+          const lineHeight = 6;
+
+          function addLine(text, options = {}) {
+            const maxWidth = 180;
+            const lines = doc.splitTextToSize(text, maxWidth);
+            lines.forEach(line => {
+              if (y > 280) {
+                doc.addPage();
+                y = 15;
+              }
+              if (options.bold) {
+                doc.setFont("helvetica", "bold");
+              } else {
+                doc.setFont("helvetica", "normal");
+              }
+              doc.text(line, 15, y);
+              y += lineHeight;
+            });
+          }
+
+          doc.setFontSize(16);
+          doc.setFont("helvetica", "bold");
+          doc.text("Sayah meal planner", 15, y);
+          y += 8;
+
+          doc.setFontSize(11);
+          doc.setFont("helvetica", "normal");
+          addLine(`Week menu for ${FAMILY_SIZE} people (2 adults + 1 toddler)`);
+          y += 2;
+
+          const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+          weekPlan.forEach((day, index) => {
+            y += 2;
+            addLine(`${dayNames[index]}:`, { bold: true });
+
+            const slots = [
+              ["Breakfast", day.breakfast],
+              ["Snack", day.snack],
+              ["Dinner", day.dinner],
+              ["Late snack", day.lateSnack]
+            ];
+
+            slots.forEach(([label, meal]) => {
+              const name = meal ? meal.name : "No meal";
+              addLine(`  ${label}: ${name}`);
+            });
+          });
+
+          y += 4;
+          doc.addPage();
+          y = 15;
+
+          doc.setFontSize(14);
+          doc.setFont("helvetica", "bold");
+          doc.text("Grocery list", 15, y);
+          y += 8;
+
+          doc.setFontSize(11);
+          doc.setFont("helvetica", "normal");
+
+          const groceries = aggregateIngredients(weekPlan);
+          groceries.forEach(item => {
+            const amountStr = formatAmount(item);
+            const entry = amountStr ? `${item.name}  -  ${amountStr}` : item.name;
+            addLine(entry);
+          });
+
+          doc.save("week-menu-and-grocery-list.pdf");
+        }
+
+        if (loading) {
+          return (
+            <div className="flex items-center justify-center min-h-screen">
+              <div className="px-6 py-4 rounded-2xl bg-white/80 shadow-lg border border-slate-100 flex items-center gap-3">
+                <div className="w-3 h-3 rounded-full bg-sky-500 animate-ping"></div>
+                <span className="text-sm text-slate-600">Loading meals...</span>
+              </div>
+            </div>
+          );
+        }
+
+        if (error) {
+          return (
+            <div className="flex items-center justify-center min-h-screen">
+              <div className="max-w-md px-6 py-5 rounded-3xl bg-red-50 border border-red-200 text-sm text-red-700">
+                <p className="font-semibold mb-1">Problem loading configuration</p>
+                <p>{error}</p>
+                <p className="mt-2 text-xs text-red-500">
+                  Make sure meals.json is present and that you are serving the files with a simple HTTP server.
+                </p>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <div className="max-w-6xl mx-auto px-4 py-8 md:py-10">
+            <header className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div>
+                <h1 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900">
+                  Sayah meal planner
+                </h1>
+                <p className="mt-2 text-sm md:text-base text-slate-600 max-w-lg">
+                  Picks what to eat today. When you want, export a full week menu with a grocery list as a PDF.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  onClick={handleRandomToday}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-sm font-medium shadow-md shadow-sky-500/20 transition"
+                >
+                  <span>New random day</span>
+                </button>
+                <button
+                  onClick={() => {
+                    handleNewWeek();
+                    handleGeneratePdf();
+                  }}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium shadow-md shadow-emerald-500/20 transition"
+                >
+                  <span>Generate week PDF</span>
+                </button>
+              </div>
+            </header>
+
+            {today && <DayCard title="Today menu" day={today} />}
+
+            <footer className="mt-10 text-xs text-slate-400 text-center">
+              <p>Edit meals.json in git to add or remove meals. The page will pick everything from that file.</p>
+            </footer>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>

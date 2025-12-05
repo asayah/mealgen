@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "version": 1,
+    "defaultServings": 2,
+    "notes": "All measurements are for 2 adults. Toddler portion handled in UI."
+  },
+  "meals": [
+    {
+      "id": "chakchouka",
+      "name": "Chakchouka",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "bell pepper", "amount": 1, "unit": "whole" },
+        { "name": "tomato", "amount": 2, "unit": "whole" },
+        { "name": "egg", "amount": 3, "unit": "large" },
+        { "name": "onion", "amount": 0.5, "unit": "whole" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "avocado_toast",
+      "name": "Avocado toast",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "avocado", "amount": 2, "unit": "whole" },
+        { "name": "wheat bread", "amount": 4, "unit": "slice" },
+        { "name": "egg", "amount": 3, "unit": "large" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "egg_sandwich",
+      "name": "Egg sandwich",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "egg", "amount": 3, "unit": "large" },
+        { "name": "swiss cheese slice", "amount": 2, "unit": "slice" },
+        { "name": "wheat bread", "amount": 4, "unit": "slice" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "salmon_toast",
+      "name": "Salmon toast",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "wheat bread", "amount": 4, "unit": "slice" },
+        { "name": "smoked salmon", "amount": null, "unit": null },
+        { "name": "cream cheese", "amount": null, "unit": null }
+      ],
+      "notes": "Use enough salmon and cream cheese to cover 4 toasts."
+    },
+    {
+      "id": "salmon_benedict",
+      "name": "Salmon Benedict",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "egg", "amount": 2, "unit": "large" },
+        { "name": "smoked salmon", "amount": null, "unit": null },
+        { "name": "wheat toast", "amount": 2, "unit": "slice" },
+        { "name": "hollandaise sauce", "amount": null, "unit": null }
+      ],
+      "notes": "2 poached eggs total, one per toast."
+    },
+    {
+      "id": "frittata",
+      "name": "Frittata",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "egg", "amount": 3, "unit": "large" },
+        { "name": "milk", "amount": null, "unit": "splash" },
+        { "name": "mozzarella cheese", "amount": null, "unit": null },
+        { "name": "spinach", "amount": null, "unit": null },
+        { "name": "green onion", "amount": null, "unit": null },
+        { "name": "turkey bacon", "amount": null, "unit": "slice" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "yogurt_parfait",
+      "name": "Yogurt parfait",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "greek yogurt", "amount": null, "unit": null },
+        { "name": "nuts", "amount": null, "unit": null },
+        { "name": "berries", "amount": null, "unit": null }
+      ],
+      "notes": "Nuts can be pistachios, walnuts, or pecans."
+    },
+    {
+      "id": "breakfast_skillet",
+      "name": "Breakfast skillet",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "egg", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "bell pepper", "amount": null, "unit": null },
+        { "name": "potato", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "omelet",
+      "name": "Omelet",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "egg", "amount": 3, "unit": "large" },
+        { "name": "cheese", "amount": null, "unit": null },
+        { "name": "mushroom", "amount": null, "unit": null },
+        { "name": "spinach", "amount": null, "unit": null },
+        { "name": "wheat toast", "amount": 2, "unit": "slice" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "eggs_and_chorizo",
+      "name": "Eggs and chorizo",
+      "category": "breakfast",
+      "servings": 2,
+      "ingredients": [
+        { "name": "egg", "amount": null, "unit": null },
+        { "name": "chorizo", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "caesar_salad",
+      "name": "Cesar salad",
+      "category": "salad",
+      "servings": 2,
+      "ingredients": [
+        { "name": "lettuce", "amount": null, "unit": "head" },
+        { "name": "cheese", "amount": null, "unit": null },
+        { "name": "caesar dressing", "amount": null, "unit": null }
+      ],
+      "notes": "Cheese can be parmesan. Dressing is homemade."
+    },
+    {
+      "id": "house_salad",
+      "name": "House salad",
+      "category": "salad",
+      "servings": 2,
+      "ingredients": [
+        { "name": "lettuce", "amount": null, "unit": "head" },
+        { "name": "egg", "amount": null, "unit": null },
+        { "name": "tomato", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "cucumber", "amount": null, "unit": null },
+        { "name": "house dressing", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "potato_salad",
+      "name": "Potatoes salad",
+      "category": "salad",
+      "servings": 2,
+      "ingredients": [
+        { "name": "potato", "amount": null, "unit": null },
+        { "name": "egg", "amount": null, "unit": null },
+        { "name": "mustard", "amount": null, "unit": null },
+        { "name": "light mayonnaise", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "tuna_salad",
+      "name": "Tuna salad",
+      "category": "salad",
+      "servings": 2,
+      "ingredients": [
+        { "name": "tuna", "amount": null, "unit": "can" },
+        { "name": "celery", "amount": null, "unit": "stalk" },
+        { "name": "egg", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "lemon", "amount": null, "unit": null },
+        { "name": "light mayonnaise", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "greek_salad",
+      "name": "Greek salad",
+      "category": "salad",
+      "servings": 2,
+      "ingredients": [
+        { "name": "cucumber", "amount": null, "unit": null },
+        { "name": "tomato", "amount": null, "unit": null },
+        { "name": "red onion", "amount": null, "unit": null },
+        { "name": "kalamata olive", "amount": null, "unit": null },
+        { "name": "feta cheese", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "hummus",
+      "name": "Hummus",
+      "category": "salad",
+      "servings": 2,
+      "ingredients": [
+        { "name": "chickpeas", "amount": null, "unit": null },
+        { "name": "tahini", "amount": null, "unit": null },
+        { "name": "lemon", "amount": null, "unit": null },
+        { "name": "olive oil", "amount": null, "unit": null },
+        { "name": "garlic", "amount": null, "unit": "clove" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mahi_mahi_tomato_rice",
+      "name": "Mahi mahi in tomato sauce and rice",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "mahi mahi", "amount": null, "unit": null },
+        { "name": "tomato sauce", "amount": null, "unit": null },
+        { "name": "rice", "amount": null, "unit": "cup" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chicken_olive_tajine",
+      "name": "Chicken and olive tajine",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "green olive", "amount": null, "unit": null },
+        { "name": "chicken drumstick or ground beef", "amount": null, "unit": null },
+        { "name": "potato", "amount": null, "unit": null },
+        { "name": "tomato", "amount": null, "unit": null },
+        { "name": "carrot", "amount": null, "unit": null }
+      ],
+      "notes": "Choose chicken drumsticks or ground beef."
+    },
+    {
+      "id": "chicken_pita",
+      "name": "Chicken pita",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "pita", "amount": null, "unit": "piece" },
+        { "name": "chicken breast", "amount": null, "unit": null },
+        { "name": "feta cheese", "amount": null, "unit": null },
+        { "name": "tomato", "amount": null, "unit": null },
+        { "name": "lettuce", "amount": null, "unit": null },
+        { "name": "cucumber", "amount": null, "unit": null },
+        { "name": "bell pepper", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "couscous",
+      "name": "Couscous",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "beef", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "carrot", "amount": null, "unit": null },
+        { "name": "potato", "amount": null, "unit": null },
+        { "name": "pumpkin", "amount": null, "unit": null },
+        { "name": "chickpeas", "amount": null, "unit": null },
+        { "name": "tomato", "amount": null, "unit": null },
+        { "name": "couscous grain", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "carne_asada",
+      "name": "Carne asada",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "beef", "amount": null, "unit": null },
+        { "name": "avocado", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "tortilla", "amount": null, "unit": "piece" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chicken_tinga",
+      "name": "Chiken Tinga",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "chicken breast", "amount": null, "unit": null },
+        { "name": "chorizo", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chicken_chipotle_mash",
+      "name": "Chicken chipolte and mash",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "chicken breast", "amount": null, "unit": null },
+        { "name": "chipotle sauce", "amount": null, "unit": null },
+        { "name": "potato", "amount": null, "unit": null },
+        { "name": "milk", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chicken_tacos",
+      "name": "Chicken tacos",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "chicken breast", "amount": null, "unit": null },
+        { "name": "cilantro", "amount": null, "unit": null },
+        { "name": "chipotle sauce", "amount": null, "unit": null },
+        { "name": "tortilla", "amount": null, "unit": "piece" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "fish_tacos",
+      "name": "Fish tacos",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "mahi mahi", "amount": null, "unit": null },
+        { "name": "corn tortilla", "amount": null, "unit": "piece" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "steak_baked_potatoes",
+      "name": "Steak and baked potatoes",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "steak", "amount": null, "unit": null },
+        { "name": "potato", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "meatball_and_veggies",
+      "name": "Pan fry meatball and veggies",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "meatball", "amount": null, "unit": null },
+        { "name": "potato", "amount": null, "unit": null },
+        { "name": "mushroom", "amount": null, "unit": null },
+        { "name": "french green bean", "amount": null, "unit": null }
+      ],
+      "notes": "French green bean = haricot vert."
+    },
+    {
+      "id": "falafel",
+      "name": "Fallafel",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "falafel mix or chickpeas", "amount": null, "unit": null },
+        { "name": "herbs", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "albondigas_res",
+      "name": "Albondigras de rez",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "beef meatball", "amount": null, "unit": null },
+        { "name": "veggies", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "burgers_mushroom",
+      "name": "Burgers and mushroom",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "beef patty", "amount": null, "unit": null },
+        { "name": "mushroom", "amount": null, "unit": null },
+        { "name": "burger bun", "amount": null, "unit": "piece" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "shrimp_pasta_tomato",
+      "name": "Chrimp and pasta in tomato sauce",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "shrimp", "amount": null, "unit": null },
+        { "name": "pasta", "amount": null, "unit": null },
+        { "name": "tomato sauce", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "shrimp_alfredo",
+      "name": "Chrimp alfredo",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "shrimp", "amount": null, "unit": null },
+        { "name": "pasta", "amount": null, "unit": null },
+        { "name": "alfredo sauce", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "tostadas_beef",
+      "name": "Tostadas of beef",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "beef", "amount": null, "unit": null },
+        { "name": "tostada shell", "amount": null, "unit": "piece" },
+        { "name": "avocado", "amount": null, "unit": null },
+        { "name": "mexican crema", "amount": null, "unit": null },
+        { "name": "mexican cheese", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "tostadas_chicken",
+      "name": "Tostatas of chicken",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "chicken breast", "amount": null, "unit": null },
+        { "name": "tostada shell", "amount": null, "unit": "piece" },
+        { "name": "avocado", "amount": null, "unit": null },
+        { "name": "mexican crema", "amount": null, "unit": null },
+        { "name": "mexican cheese", "amount": null, "unit": null }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "philly_cheesesteak",
+      "name": "Philly chesesteak",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "beef steak slices", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "bell pepper", "amount": null, "unit": null },
+        { "name": "cheese", "amount": null, "unit": null },
+        { "name": "hoagie roll", "amount": null, "unit": "piece" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "philly_cheesesteak_chicken",
+      "name": "Philly chesesteak Chicen",
+      "category": "dinner",
+      "servings": 2,
+      "ingredients": [
+        { "name": "chicken breast slices", "amount": null, "unit": null },
+        { "name": "onion", "amount": null, "unit": null },
+        { "name": "bell pepper", "amount": null, "unit": null },
+        { "name": "cheese", "amount": null, "unit": null },
+        { "name": "hoagie roll", "amount": null, "unit": "piece" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "dessert_greek_yogurt_fruit",
+      "name": "Greek yogurt and Fruits",
+      "category": "dessert",
+      "servings": 2,
+      "ingredients": [
+        { "name": "greek yogurt", "amount": null, "unit": null },
+        { "name": "fruit", "amount": null, "unit": null }
+      ],
+      "notes": "Fruit can be banana, pear, apple, peach, berries, etc."
+    },
+    {
+      "id": "snack_pistachios",
+      "name": "Pistachios",
+      "category": "snack",
+      "servings": 1,
+      "ingredients": [
+        { "name": "pistachios", "amount": null, "unit": "handful" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "snack_walnuts",
+      "name": "Walnuts",
+      "category": "snack",
+      "servings": 1,
+      "ingredients": [
+        { "name": "walnuts", "amount": null, "unit": "handful" }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "snack_pecans",
+      "name": "Pecans",
+      "category": "snack",
+      "servings": 1,
+      "ingredients": [
+        { "name": "pecans", "amount": null, "unit": "handful" }
+      ],
+      "notes": ""
+    }
+  ]
+}
